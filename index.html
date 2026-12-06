@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sarjana Fashion AI Employee</title>
+<style>
+:root{--bg:#f5f6f8;--card:#fff;--ink:#18202b;--muted:#667085;--line:#e6e8ec;--accent:#202a36;--green:#16845b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.5 Inter,system-ui,Arial;color:var(--ink)}
+header{background:#17212b;color:white;padding:22px max(20px,calc((100% - 1050px)/2))}
+header small{color:#c4cbd3}header h1{margin:4px 0;font-size:24px}
+main{max-width:1050px;margin:24px auto;padding:0 16px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}
+.stat strong{font-size:26px;display:block}.muted{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{font-weight:650;display:block;margin:12px 0 5px}input,textarea,select{width:100%;padding:11px;border:1px solid #d6dae0;border-radius:9px;font:inherit;background:white}
+textarea{min-height:82px;resize:vertical}button{border:0;border-radius:9px;padding:11px 15px;background:var(--accent);color:white;font-weight:650;cursor:pointer}
+button.secondary{background:#edf0f3;color:#202a36}button.green{background:var(--green)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.preview{background:#f8fafb;border:1px dashed #cbd2da;border-radius:10px;padding:14px;white-space:pre-wrap;min-height:120px}
+#photoPreview{max-width:180px;max-height:180px;display:none;border-radius:10px;margin-top:10px}
+.pill{display:inline-block;background:#eaf6f0;color:#13724e;padding:3px 9px;border-radius:20px;font-size:12px}
+h2{font-size:18px;margin:0 0 8px}h3{font-size:15px;margin:0 0 8px}
+footer{max-width:1050px;margin:20px auto;padding:0 16px 30px;color:var(--muted);font-size:12px}
+@media(max-width:680px){.grid{grid-template-columns:1fr}.stats{gap:7px}.stat strong{font-size:22px}.card{padding:14px}}
+</style></head>
+<body>
+<header><small>VIRTUAL MARKETING TEAM · TOKO FASHION</small><h1>Sarjana Fashion AI Employee</h1><div>Dashboard produksi konten TikTok Shop</div></header>
+<main>
+<section class="stats">
+ <div class="card stat"><span class="muted">Target harian</span><strong>3 video</strong><span class="pill">9:16 · 10–15 detik</span></div>
+ <div class="card stat"><span class="muted">Target bulanan</span><strong>90 video</strong><span class="muted">Asumsi 30 hari</span></div>
+ <div class="card stat"><span class="muted">Biaya dashboard</span><strong>Rp0</strong><span class="muted">Versi prototipe lokal</span></div>
+</section>
+<div class="grid">
+<section class="card">
+<h2>1. Masukkan produk</h2>
+<label>Nama produk</label><input id="product" value="Baggypants polos">
+<label>Bahan / keunggulan</label><input id="feature" value="Nyaman untuk aktivitas harian">
+<label>Harga (opsional)</label><input id="price" placeholder="Contoh: Rp35.000">
+<label>Foto produk</label><input id="photo" type="file" accept="image/*">
+<img id="photoPreview" alt="Pratinjau produk">
+<label>Catatan detail produk</label><textarea id="notes" placeholder="Warna, potongan, detail pinggang, ukuran, dan hal yang tidak boleh berubah...">Celana panjang baggy polos, potongan longgar. Pertahankan bentuk dan detail produk sesuai foto.</textarea>
+<div class="actions"><button class="green" id="generate">Buat paket konten</button><button class="secondary" id="clear">Kosongkan</button></div>
+</section>
+<section class="card">
+<h2>2. Paket konten AI</h2><p class="muted">Hasil awal dibuat dari template lokal. Sambungan ke model AI/video generator ditambahkan pada tahap integrasi.</p>
+<label>Konsep video</label><select id="angle"><option>Fokus kenyamanan</option><option>Detail bahan dan jahitan</option><option>Mix and match outfit</option><option>Masalah dan solusi</option><option>Promo dan ajakan checkout</option></select>
+<div class="preview" id="output">Isi detail produk lalu tekan “Buat paket konten”.</div>
+<div class="actions"><button id="copy">Salin paket konten</button><button class="secondary" id="download">Unduh naskah .txt</button></div>
+</section>
+</div>
+<section class="card">
+<h2>3. Antrean produksi harian</h2>
+<p class="muted">Tiga slot konten yang bisa disiapkan setiap hari. Status dapat ditandai manual pada prototipe ini.</p>
+<div class="grid">
+ <div><h3>Video 1 · Pagi</h3><span class="pill">Konsep / draft</span><p class="muted">Hook produk dan manfaat utama</p></div>
+ <div><h3>Video 2 · Siang</h3><span class="pill">Konsep / draft</span><p class="muted">Demo pemakaian dan detail produk</p></div>
+ <div><h3>Video 3 · Malam</h3><span class="pill">Konsep / draft</span><p class="muted">Testimoni bergaya UGC atau CTA</p></div>
+</div>
+</section>
+<section class="card">
+<h2>4. Status integrasi</h2>
+<ul>
+<li>Dashboard produk dan pratinjau foto: tersedia</li>
+<li>Pembuatan paket hook, voice-over, caption, hashtag: tersedia secara template</li>
+<li>Generasi video AI: belum tersambung ke penyedia video</li>
+<li>Upload TikTok otomatis: menunggu aplikasi TikTok Developer, izin Content Posting API, dan OAuth</li>
+<li>Penyimpanan online dan jadwal otomatis: tahap berikutnya</li>
+</ul>
+<p class="muted">Jangan masukkan password TikTok ke dashboard ini. Koneksi nantinya memakai otorisasi resmi (OAuth).</p>
+</section>
+</main><footer>Prototype v0.1 · Data pada versi ini hanya berada di browser/perangkat yang digunakan. Belum mengunggah apa pun ke TikTok.</footer>
+<script>
+const $=id=>document.getElementById(id);let current='';
+$('photo').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f);$('photoPreview').src=u;$('photoPreview').style.display='block'});
+function make(){
+ const p=$('product').value.trim()||'Produk Sarjana Fashion', f=$('feature').value.trim(), price=$('price').value.trim(), n=$('notes').value.trim(), a=$('angle').value;
+ const hookMap={'Fokus kenyamanan':`Cari celana yang nyaman dipakai seharian? Coba lihat ${p}!`,'Detail bahan dan jahitan':`Sebelum checkout, lihat detail ${p} ini dulu!`,'Mix and match outfit':`Bingung cari outfit santai? ${p} bisa jadi pilihan!`,'Masalah dan solusi':`Mau tampil santai tanpa merasa gerah dan terkekang? Kenali ${p}.`,'Promo dan ajakan checkout':`Jangan lewatkan ${p} dari Sarjana Fashion!`};
+ const hook=hookMap[a];
+ current=`SARJANA FASHION — PAKET KONTEN TIKTOK\\n\\nPRODUK: ${p}\\nKONSEP: ${a}\\nCATATAN PRODUK: ${n}\\n\\nVIDEO 1 — HOOK & PRODUK\\nVisual: Tampilkan produk secara utuh, lalu close-up detail sesuai foto asli.\\nVoice-over: "${hook} ${f}."\\n\\nVIDEO 2 — DETAIL & PEMAKAIAN\\nVisual: Perlihatkan tampak depan, samping, detail pinggang dan jatuh kain. Jangan mengubah warna, bentuk, atau detail produk.\\nVoice-over: "Lihat potongannya yang ${n.toLowerCase()} Pilihan untuk menemani aktivitas harian."\\n\\nVIDEO 3 — CTA\\nVisual: Model memperagakan outfit, akhiri dengan tampilan produk yang jelas.\\nVoice-over: "Kalau kamu sedang cari ${p}, cek etalase Sarjana Fashion sekarang. Pilih ukuran yang sesuai sebelum checkout!"\\n\\nCAPTION\\n${p} dari Sarjana Fashion — ${f}. Cek detail dan pilih ukuran yang sesuai di etalase! ${price?`Harga: ${price}`:''}\\n\\nHASHTAG\\n#SarjanaFashion #Baggypants #CelanaWanita #OutfitHarian #TikTokShop\\n\\nFORMAT PRODUKSI\\nRasio 9:16 | Durasi 10–15 detik | Bahasa Indonesia | Musik gunakan audio yang berizin di TikTok.\\nCatatan: verifikasi semua klaim bahan, ukuran, harga, dan stok sebelum tayang.`;
+ $('output').textContent=current;
+}
+$('generate').onclick=make;
+$('copy').onclick=async()=>{if(!current)make();try{await navigator.clipboard.writeText(current);$('copy').textContent='Tersalin!';}catch(e){alert('Clipboard tidak tersedia. Gunakan tombol Unduh naskah.')}};
+$('download').onclick=()=>{if(!current)make();const b=new Blob([current],{type:'text/plain;charset=utf-8'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='sarjana-fashion-paket-konten.txt';a.click();URL.revokeObjectURL(u)};
+$('clear').onclick=()=>{['product','feature','price','notes'].forEach(id=>$(id).value='');$('photo').value='';$('photoPreview').style.display='none';$('output').textContent='Isi detail produk lalu tekan “Buat paket konten”.';current=''};
+make();
+</script></body></html>
