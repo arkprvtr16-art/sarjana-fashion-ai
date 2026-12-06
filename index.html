@@ -1,77 +1,139 @@
-<!doctype html>
-<html lang="id"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sarjana Fashion AI Employee</title>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111827">
+<title>Sarjana Fashion — AI Video Studio</title>
 <style>
-:root{--bg:#f5f6f8;--card:#fff;--ink:#18202b;--muted:#667085;--line:#e6e8ec;--accent:#202a36;--green:#16845b}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.5 system-ui,Arial;color:var(--ink)}
-header{background:#17212b;color:white;padding:22px max(20px,calc((100% - 1050px)/2))}header small{color:#c4cbd3}header h1{margin:4px 0;font-size:24px}
-main{max-width:1050px;margin:24px auto;padding:0 16px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}.stat strong{font-size:26px;display:block}.muted{color:var(--muted);font-size:13px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}label{font-weight:650;display:block;margin:12px 0 5px}
-input,textarea,select{width:100%;padding:11px;border:1px solid #d6dae0;border-radius:9px;font:inherit;background:white}
-textarea{min-height:82px;resize:vertical}button{border:0;border-radius:9px;padding:11px 15px;background:var(--accent);color:white;font-weight:650;cursor:pointer}
-button.secondary{background:#edf0f3;color:#202a36}button.green{background:var(--green)}button:disabled{opacity:.6;cursor:wait}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.preview{background:#f8fafb;border:1px dashed #cbd2da;border-radius:10px;padding:14px;white-space:pre-wrap;min-height:160px;overflow-wrap:anywhere}
-#photoPreview{max-width:180px;max-height:180px;display:none;border-radius:10px;margin-top:10px}.pill{display:inline-block;background:#eaf6f0;color:#13724e;padding:3px 9px;border-radius:20px;font-size:12px}
-h2{font-size:18px;margin:0 0 8px}h3{font-size:15px;margin:0 0 8px}footer{max-width:1050px;margin:20px auto;padding:0 16px 30px;color:var(--muted);font-size:12px}
-@media(max-width:680px){.grid{grid-template-columns:1fr}.stats{gap:7px}.stat strong{font-size:22px}.card{padding:14px}}
-</style></head><body>
-<header><small>VIRTUAL MARKETING TEAM · TOKO FASHION</small><h1>Sarjana Fashion AI Employee</h1><div>Dashboard produksi konten TikTok Shop</div></header>
-<main>
-<section class="stats">
-<div class="card stat"><span class="muted">Target harian</span><strong>3 video</strong><span class="pill">9:16 · 10–15 detik</span></div>
-<div class="card stat"><span class="muted">Target bulanan</span><strong>90 video</strong><span class="muted">Asumsi 30 hari</span></div>
-<div class="card stat"><span class="muted">Mesin konten</span><strong>Gemini AI</strong><span class="muted">Memerlukan kuota API</span></div>
-</section>
-<div class="grid">
-<section class="card"><h2>1. Masukkan produk</h2>
-<label>Nama produk</label><input id="product" value="Baggypants polos">
-<label>Bahan / keunggulan</label><input id="feature" value="Nyaman untuk aktivitas harian">
-<label>Harga (opsional)</label><input id="price" placeholder="Contoh: Rp35.000">
-<label>Foto produk (pratinjau saja)</label><input id="photo" type="file" accept="image/*"><img id="photoPreview" alt="Pratinjau produk">
-<label>Catatan detail produk</label><textarea id="notes">Celana panjang baggy polos, potongan longgar. Pertahankan bentuk dan detail produk sesuai foto.</textarea>
-<div class="actions"><button class="green" id="generate">Buat paket konten dengan AI</button><button class="secondary" id="clear">Kosongkan</button></div>
-</section>
-<section class="card"><h2>2. Paket konten AI</h2><p class="muted">Gemini membuat 3 konsep video TikTok, hook, arahan visual, voice-over, CTA, caption, dan hashtag.</p>
-<label>Konsep utama</label><select id="angle"><option>Fokus kenyamanan</option><option>Detail bahan dan jahitan</option><option>Mix and match outfit</option><option>Masalah dan solusi</option><option>Promo dan ajakan checkout</option></select>
-<div class="preview" id="output">Isi detail produk lalu tekan “Buat paket konten dengan AI”.</div>
-<div class="actions"><button id="copy">Salin paket konten</button><button class="secondary" id="download">Unduh naskah .txt</button></div>
-</section></div>
-<section class="card"><h2>3. Antrean produksi harian</h2><p class="muted">Tiga slot konten yang bisa disiapkan setiap hari.</p>
-<div class="grid"><div><h3>Video 1 · Pagi</h3><span class="pill">Hook dan manfaat utama</span></div><div><h3>Video 2 · Siang</h3><span class="pill">Demo dan detail produk</span></div><div><h3>Video 3 · Malam</h3><span class="pill">UGC dan CTA checkout</span></div></div></section>
-<section class="card"><h2>4. Status integrasi</h2><ul>
-<li>Generator naskah: terhubung ke Gemini melalui Cloudflare Worker.</li>
-<li>Foto produk: hanya ditampilkan sebagai pratinjau; belum dikirim untuk dianalisis AI.</li>
-<li>Generasi video AI: belum tersambung ke penyedia video.</li>
-<li>Upload TikTok otomatis: memerlukan aplikasi TikTok Developer, izin Content Posting API, dan OAuth.</li>
-</ul><p class="muted">Jangan masukkan password TikTok ke dashboard ini. Koneksi nantinya memakai otorisasi resmi (OAuth).</p></section>
-</main><footer>Sarjana Fashion AI Employee · Versi integrasi Gemini · Jangan membagikan API Key kepada siapa pun.</footer>
+:root{--bg:#f4f5f7;--card:#fff;--ink:#171923;--muted:#667085;--line:#e6e8ee;--dark:#171923;--accent:#c6f36b;--soft:#f0f7df;--danger:#b42318}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+.wrap{max-width:980px;margin:auto;padding:22px 15px 50px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}.brand{font-weight:900;letter-spacing:.3px;font-size:20px}.brand span{display:block;color:var(--muted);font-size:11px;font-weight:600;letter-spacing:1.7px;margin-top:3px}.pill{background:var(--soft);border:1px solid #dcebb8;border-radius:99px;padding:8px 12px;font-size:12px;font-weight:800}
+.hero{background:var(--dark);color:#fff;border-radius:22px;padding:24px;margin-bottom:18px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:190px;height:190px;border-radius:50%;background:var(--accent);opacity:.14;right:-65px;top:-75px}.eyebrow{color:var(--accent);font-size:11px;font-weight:900;letter-spacing:2px}.hero h1{font-size:clamp(25px,5vw,38px);line-height:1.08;margin:10px 0}.hero p{color:#c9ccd5;max-width:620px;line-height:1.6;margin:0;font-size:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 5px 18px #17203308}.card h2{font-size:17px;margin:0 0 14px}.field{margin:12px 0}.field label{display:block;font-size:12px;font-weight:800;margin-bottom:7px}.field input,.field textarea,.field select{width:100%;border:1px solid #d8dce5;border-radius:11px;padding:12px;font:inherit;font-size:14px;background:#fff;color:var(--ink);outline:none}.field textarea{min-height:84px;resize:vertical}.field input:focus,.field textarea:focus{border-color:#829e43;box-shadow:0 0 0 3px #c6f36b44}
+.upload{border:1.5px dashed #c8ccd5;border-radius:14px;padding:14px;text-align:center;background:#fafbfc}.upload input{font-size:12px}.preview{max-width:100%;max-height:230px;object-fit:contain;border-radius:10px;margin-top:10px;display:none}.hint{font-size:11px;color:var(--muted);line-height:1.5;margin-top:7px}
+.btn{border:0;border-radius:12px;padding:13px 16px;font-weight:900;font-size:14px;cursor:pointer}.primary{background:var(--accent);color:#17200a;width:100%}.secondary{background:#f0f1f4;color:#242733}.darkbtn{background:var(--dark);color:#fff}.btn:disabled{opacity:.55;cursor:not-allowed}.result{white-space:pre-wrap;background:#111827;color:#f8fafc;border-radius:14px;padding:15px;min-height:150px;font:13px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.actions .btn{flex:1;min-width:120px}
+.full{grid-column:1/-1}.status{font-size:12px;color:var(--muted);margin-top:9px;min-height:18px}.daily{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#f8faef;border:1px solid #e2ebca;border-radius:14px;padding:13px;margin:12px 0}.daily strong{font-size:14px}.daily small{display:block;color:var(--muted);margin-top:3px}.dot{width:12px;height:12px;border-radius:50%;background:#9ab84a;display:inline-block;margin-right:7px}
+.note{font-size:12px;line-height:1.6;color:var(--muted)}.footer{text-align:center;color:var(--muted);font-size:11px;margin-top:20px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.full{grid-column:auto}.top{align-items:flex-start}.hero{padding:20px}.card{padding:16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">SARJANA FASHION<span>AI VIDEO STUDIO</span></div>
+    <div class="pill">BAGGYPANTS • TIKTOK</div>
+  </header>
+
+  <section class="hero">
+    <div class="eyebrow">CONTENT ASSISTANT</div>
+    <h1>Buat prompt video produk<br>lebih cepat.</h1>
+    <p>Masukkan detail produk, buat naskah dan prompt video 8–10 detik dengan Gemini, lalu gunakan foto produk yang sama di Dreamina untuk membuat videonya.</p>
+  </section>
+
+  <main class="grid">
+    <section class="card">
+      <h2>01 — Detail produk</h2>
+      <div class="field"><label>Nama produk</label><input id="product" value="Baggypants polos Sarjana Fashion"></div>
+      <div class="field"><label>Keunggulan produk</label><textarea id="benefits">Celana polos model baggy, potongan longgar dan nyaman untuk aktivitas sehari-hari. Tampilan simpel, mudah dipadukan.</textarea></div>
+      <div class="field"><label>Harga (opsional)</label><input id="price" placeholder="Contoh: Rp35.000"></div>
+      <div class="field"><label>Catatan detail yang wajib sama dengan foto</label><textarea id="details">Pertahankan bentuk, warna, bahan, potongan, jahitan, pinggang, dan seluruh detail produk persis seperti foto referensi. Jangan menambah garis atau motif.</textarea></div>
+      <div class="field">
+        <label>Foto produk referensi</label>
+        <div class="upload"><input id="photo" type="file" accept="image/*"><img id="preview" class="preview" alt="Pratinjau foto produk"><div class="hint">Foto ini hanya ditampilkan sebagai pratinjau di dashboard. Unggah foto yang sama langsung ke Dreamina saat membuat video.</div></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>02 — Pengaturan video</h2>
+      <div class="field"><label>Durasi</label><input value="8–10 detik" disabled></div>
+      <div class="field"><label>Format</label><input value="Vertikal 9:16 — TikTok" disabled></div>
+      <div class="field"><label>Gaya video</label><input id="style" value="Realistis seperti video UGC, natural, rapi, pencahayaan bagus"></div>
+      <div class="field"><label>Model / talent</label><input id="talent" value="Model wanita dewasa bergaya kasual, gerakan natural"></div>
+      <div class="field"><label>Voice over</label><select id="voice"><option>Bahasa Indonesia, suara natural dan persuasif</option><option>Bahasa Indonesia, suara wanita ceria</option><option>Bahasa Indonesia, suara pria ramah</option></select></div>
+      <div class="field"><label>CTA</label><input id="cta" value="Yuk checkout sekarang di keranjang kuning!"></div>
+      <div class="daily">
+        <div><strong><span class="dot"></span>Target video hari ini</strong><small id="dailyText">Belum ditandai selesai hari ini.</small></div>
+        <button class="btn secondary" id="markDone" type="button">Tandai selesai</button>
+      </div>
+      <p class="note">Target 1 video per hari adalah pengingat di perangkat ini, bukan pembatasan akun Dreamina. Kredit gratis Dreamina dapat berubah dan belum tentu selalu cukup untuk satu video.</p>
+    </section>
+
+    <section class="card full">
+      <h2>03 — Buat prompt dengan Gemini</h2>
+      <button class="btn primary" id="generate">BUAT PROMPT VIDEO 8–10 DETIK</button>
+      <div class="status" id="status" aria-live="polite">Siap digunakan. Pastikan Worker Gemini sudah aktif.</div>
+      <div class="field"><label>Hasil prompt siap salin</label><div class="result" id="output">Prompt video akan muncul di sini setelah tombol dibuat ditekan.</div></div>
+      <div class="actions">
+        <button class="btn secondary" id="copy" type="button">Salin prompt</button>
+        <button class="btn darkbtn" id="dreamina" type="button">Buka Dreamina</button>
+      </div>
+      <p class="hint">Alur: buat prompt di sini → salin prompt → buka Dreamina → unggah foto produk yang sama → tempel prompt → generate video → unduh → unggah ke TikTok.</p>
+    </section>
+
+    <section class="card full">
+      <h2>Catatan penting</h2>
+      <p class="note">Dashboard ini membuat naskah dan prompt video, bukan merender file video secara langsung. Foto produk tidak dikirim ke Gemini dari halaman ini; Gemini hanya menerima detail teks yang Anda isi. Untuk menjaga produk tetap sama, unggah foto asli sebagai image reference di Dreamina dan minta AI mempertahankan produk tanpa mengubah warna, model, atau detailnya. Periksa ketentuan penggunaan komersial Dreamina sebelum memakai hasil untuk iklan atau penjualan.</p>
+    </section>
+  </main>
+  <div class="footer">SARJANA FASHION · AI VIDEO STUDIO</div>
+</div>
 <script>
-const $=id=>document.getElementById(id);
-const WORKER_URL='https://sarjana-fashion-ai.arkprvtr16.workers.dev/';
-let current='';
-$('photo').addEventListener('change',e=>{const file=e.target.files[0];if(!file)return;$('photoPreview').src=URL.createObjectURL(file);$('photoPreview').style.display='block';});
-async function make(){
- const product=$('product').value.trim()||'Produk Sarjana Fashion',feature=$('feature').value.trim(),price=$('price').value.trim(),notes=$('notes').value.trim(),angle=$('angle').value,button=$('generate');
- button.disabled=true;button.textContent='AI sedang bekerja...';$('output').textContent='Menghubungi Gemini. Mohon tunggu...';
- const prompt=`Kamu adalah creative strategist TikTok Shop untuk brand Sarjana Fashion. Buat paket konten dalam bahasa Indonesia.
-Nama produk: ${product}
-Keunggulan yang diberikan penjual: ${feature||'Tidak disebutkan'}
-Harga: ${price||'Tidak dicantumkan'}
-Catatan detail produk: ${notes||'Tidak ada'}
-Sudut konten utama: ${angle}
-Buat tepat 3 konsep video TikTok yang berbeda, masing-masing 10–15 detik, format 9:16. Setiap konsep berisi judul, hook 0–3 detik, arahan visual per adegan, voice-over singkat natural, dan CTA checkout. Tambahkan satu caption dan 5–8 hashtag. Jangan mengarang bahan, fitur, diskon, stok, atau klaim yang tidak diberikan. Jangan mengubah detail produk yang tertulis. Gaya UGC realistis dan persuasif, tidak berlebihan. Jangan menambahkan subtitle. Susun rapi dan mudah disalin.`;
- try{
-  const response=await fetch(WORKER_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt})});
-  const data=await response.json();if(!response.ok)throw new Error(data.error||`Permintaan gagal (${response.status})`);
-  if(!data.text)throw new Error('AI tidak mengirimkan hasil teks.');
-  current='SARJANA FASHION — PAKET KONTEN GEMINI AI\n\n'+data.text;$('output').textContent=current;
- }catch(error){$('output').textContent='Belum berhasil menghubungi AI.\n'+error.message+'\n\nPastikan Worker sudah di-Deploy dan Secret GEMINI_API_KEY tersimpan di Production.';}
- finally{button.disabled=false;button.textContent='Buat paket konten dengan AI';}
+const WORKER_URL = "https://sarjana-fashion-ai.arkprvtr16.workers.dev/";
+const $ = id => document.getElementById(id);
+const preview = $("preview");
+$("photo").addEventListener("change", e => {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  preview.src = URL.createObjectURL(file);
+  preview.style.display = "block";
+});
+function updateDaily(){
+  const today = new Date().toLocaleDateString("en-CA");
+  const done = localStorage.getItem("sf_video_done_date") === today;
+  $("dailyText").textContent = done ? "Video hari ini sudah ditandai selesai. Sampai besok!" : "Belum ditandai selesai hari ini.";
+  $("markDone").textContent = done ? "Sudah selesai ✓" : "Tandai selesai";
+  $("markDone").disabled = done;
 }
-$('generate').addEventListener('click',make);
-$('copy').addEventListener('click',async()=>{if(!current){alert('Buat paket konten terlebih dahulu.');return;}try{await navigator.clipboard.writeText(current);$('copy').textContent='Tersalin!';}catch(e){alert('Fitur salin tidak tersedia. Gunakan tombol Unduh naskah.');}});
-$('download').addEventListener('click',()=>{if(!current){alert('Buat paket konten terlebih dahulu.');return;}const blob=new Blob([current],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='sarjana-fashion-paket-konten-ai.txt';a.click();URL.revokeObjectURL(url);});
-$('clear').addEventListener('click',()=>{['product','feature','price','notes'].forEach(id=>$(id).value='');$('photo').value='';$('photoPreview').style.display='none';$('output').textContent='Isi detail produk lalu tekan “Buat paket konten dengan AI”.';current='';});
-</script></body></html>
+$("markDone").addEventListener("click", () => {
+  const today = new Date().toLocaleDateString("en-CA");
+  localStorage.setItem("sf_video_done_date", today);
+  updateDaily();
+});
+updateDaily();
+
+$("generate").addEventListener("click", async () => {
+  const product = $("product").value.trim();
+  if (!product) { $("status").textContent = "Isi nama produk terlebih dahulu."; return; }
+  const prompt = `Anda adalah creative director video TikTok Shop untuk brand Sarjana Fashion. Buat SATU paket prompt video image-to-video siap pakai dalam Bahasa Indonesia. Durasi WAJIB 8–10 detik, rasio vertikal 9:16. Produk: ${product}. Keunggulan: ${$("benefits").value}. Harga: ${$("price").value || "Tidak disebutkan"}. Detail yang wajib dipertahankan: ${$("details").value}. Gaya: ${$("style").value}. Talent: ${$("talent").value}. Voice over: ${$("voice").value}. CTA: ${$("cta").value}. Buat satu konsep saja, bukan beberapa pilihan. Susun: (1) HOOK singkat, (2) PROMPT VISUAL per adegan dengan waktu total 8–10 detik, (3) GERAKAN KAMERA, (4) VOICE OVER Bahasa Indonesia yang pas dengan durasi, (5) CTA, (6) NEGATIVE PROMPT. Wajib instruksikan Dreamina memakai foto referensi yang diunggah pengguna dan mempertahankan produk persis seperti foto: bentuk, warna, model, bahan, ukuran relatif, detail jahitan dan aksesori tidak boleh berubah. Jangan menambah motif/garis/logo yang tidak ada. Hasil realistis, natural, kualitas tertinggi yang tersedia, tanpa subtitle, tanpa teks tempelan, tanpa watermark. Hindari klaim produk yang tidak diberikan. Keluarkan prompt yang siap disalin ke Dreamina.`;
+  $("generate").disabled = true;
+  $("status").textContent = "Menghubungi Gemini…";
+  $("output").textContent = "Sedang membuat prompt video…";
+  try {
+    const res = await fetch(WORKER_URL, {
+      method: "POST",
+      headers: {"Content-Type":"application/json"},
+      body: JSON.stringify({prompt})
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || data.message || `HTTP ${res.status}`);
+    const result = data.text || data.result || data.response || data.candidates?.[0]?.content?.parts?.map(p=>p.text||"").join("\n") || "";
+    if (!result) throw new Error("Respons Gemini kosong. Coba lagi beberapa saat.");
+    $("output").textContent = result;
+    $("status").textContent = "Berhasil. Prompt video siap disalin ke Dreamina.";
+  } catch (err) {
+    $("status").textContent = "Gagal membuat prompt: " + err.message;
+    $("output").textContent = "Periksa koneksi internet dan status Cloudflare Worker/Gemini. Jika muncul pesan kapasitas penuh, tunggu sebentar lalu coba lagi.";
+  } finally {
+    $("generate").disabled = false;
+  }
+});
+$("copy").addEventListener("click", async () => {
+  const text = $("output").textContent;
+  try { await navigator.clipboard.writeText(text); $("status").textContent = "Prompt berhasil disalin."; }
+  catch { $("status").textContent = "Tidak bisa menyalin otomatis. Tekan lama teks prompt lalu pilih Salin."; }
+});
+$("dreamina").addEventListener("click", () => window.open("https://dreamina.capcut.com/", "_blank", "noopener"));
+</script>
+</body>
+</html>
